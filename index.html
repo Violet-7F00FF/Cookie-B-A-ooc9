@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>붕어빵 공방</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gaegu@5.3.0/700.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js" integrity="sha384-UbfRVKN3/elS1r7JcK2FhmPP+KlJ4CvYwbyYD7tH+uTkbT9bNJr9eJeQ0FoFbAgz" crossorigin="anonymous"></script>
+<style>
+@font-face{font-family:'Pretendard';font-weight:400;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Regular.woff2') format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:600;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-SemiBold.woff2') format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Bold.woff2') format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:800;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-ExtraBold.woff2') format('woff2')}
+:root{
+  --bg:#fff3e2; --card:#fffdf8; --ink:#3d2a1e; --ink2:#5e4637; --sub:#9a7f6a; --faint:#cdb6a0; --line:#f1dfc8; --line2:#fdf6ec;
+  --red:#e2553f; --red2:#fde6df; --kraft:#c9925a; --kraft2:#e9c79c; --gold:#f2b632; --iron:#3a3433;
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --hand:'Gaegu','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;
+  background-image:radial-gradient(rgba(201,146,90,.16) 1.3px,transparent 1.8px);background-size:22px 22px}
+button,input{font-family:inherit}
+.awning{display:block;width:100%;height:64px;filter:drop-shadow(0 6px 6px rgba(120,60,20,.18))}
+
+.top{max-width:960px;margin:0 auto;padding:34px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+body.wide .top,body.wide main{max-width:1000px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:-.02em;white-space:nowrap}
+.brand .bicon{display:block;width:58px;height:35px}
+.brand .bicon svg{width:100%;height:100%;display:block;overflow:visible}
+.brand .bt{display:block;line-height:1.25}
+.brand .tagline{display:block;font-size:12px;font-weight:600;color:var(--sub)}
+main{max-width:960px;margin:0 auto;padding:18px 20px 72px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap;line-height:1.2;transition:border-color .15s,transform .15s,box-shadow .15s}
+.btn:hover{border-color:var(--red);color:var(--red)}
+.btn.primary{background:linear-gradient(135deg,#ef6a4f,#d9452f);border-color:transparent;color:#fff;box-shadow:0 8px 18px -10px rgba(217,69,47,.9)}
+.btn.primary:hover{color:#fff;transform:translateY(-1px)}
+.btn.big{font-size:15px;padding:13px 26px}
+.btn.sm{font-size:12px;padding:7px 13px}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.iconbtn{width:40px;height:40px;padding:0;font-size:17px;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+/* 입력 */
+.card{background:var(--card);border-radius:26px;padding:10px 32px;box-shadow:0 24px 50px -40px rgba(120,60,20,.6);border:1px solid var(--line)}
+.step{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:28px 0;border-top:1.5px dashed var(--line)}
+.step:first-child{border-top:none}
+.step-no{width:46px;height:46px;border-radius:16px;background:var(--red2);color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;letter-spacing:.08em;line-height:1.1}
+.step-no b{font-size:17px;letter-spacing:0}
+.step h3{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.step p{font-size:13px;color:var(--sub);margin-top:2px}
+details summary{cursor:pointer;font-size:13px;color:var(--red);font-weight:700;margin-top:12px;user-select:none}
+pre.ooc{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.75;background:var(--line2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-height:340px;overflow:auto;margin-top:10px;color:var(--ink2)}
+textarea{width:100%;min-height:240px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.75;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--line2);resize:vertical;color:var(--ink);margin-top:12px}
+textarea:focus,.npcpick input:focus,.field input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(226,85,63,.12);background:#fff}
+.npcpick{margin-top:14px;display:grid;gap:6px}
+.npcpick label{font-size:13px;font-weight:700}
+.npcpick label em{display:block;font-style:normal;font-weight:400;font-size:12px;color:var(--sub)}
+.npcpick input{font-size:14px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;max-width:280px;color:var(--ink);background:#fff;height:40px}
+.err{color:var(--red);font-size:13px;margin-top:10px;min-height:1em}
+
+/* 결과 화면 */
+.gbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.gright{display:flex;gap:8px;align-items:center}
+.stall{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 60px -44px rgba(120,60,20,.7);overflow:hidden}
+.stall-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 26px;border-bottom:1.5px dashed var(--line)}
+.stall-head h2{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.stall-head h2 em{font-style:normal;color:var(--red)}
+.prog{display:flex;align-items:center;gap:6px}
+.prog i{display:flex;align-items:center;justify-content:center;height:26px;padding:0 10px;border-radius:999px;background:var(--line2);border:1px solid var(--line);font-style:normal;font-size:11.5px;font-weight:700;color:var(--faint);white-space:nowrap}
+.prog i.done{background:var(--kraft2);border-color:var(--kraft2);color:#7a4d22}
+.prog i.now{background:var(--red);border-color:var(--red);color:#fff}
+.stall-body{padding:26px 26px 30px;min-height:420px}
+
+/* 재료 고르기 */
+.ask{text-align:center}
+.ask .kind{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--red);background:var(--red2);border-radius:999px;padding:5px 14px}
+.ask .kind svg{width:16px;height:16px}
+.ask h3{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:10px;word-break:keep-all}
+.ask p{font-size:14px;color:var(--sub);margin-top:4px;word-break:keep-all}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.opt{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:16px 18px;border-radius:20px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);transition:transform .18s,border-color .18s,box-shadow .18s;animation:inUp .45s ease both;animation-delay:var(--d)}
+.opt:hover{transform:translateY(-3px);border-color:var(--kraft);box-shadow:0 14px 24px -18px rgba(120,60,20,.7)}
+.opt.pick{border-color:var(--red);background:var(--red2)}
+.opt .num{width:52px;height:52px;border-radius:18px;background:var(--line2);border:1.5px dashed var(--kraft2);display:flex;align-items:center;justify-content:center;font-family:var(--hand);font-weight:700;font-size:30px;color:var(--kraft);line-height:1}
+.opt.pick .num{background:var(--red);border-color:var(--red);color:#fff}
+.opt .feel{font-size:15px;font-weight:600;line-height:1.55;word-break:keep-all}
+.opt .q{display:block;font-size:11.5px;font-weight:700;color:var(--faint);margin-bottom:2px}
+@keyframes inUp{from{opacity:0;transform:translateY(10px)}}
+.picked{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:20px}
+.picked span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--line2);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.picked span b{font-family:var(--hand);font-size:17px;color:var(--red);line-height:1}
+
+/* 굽기 */
+.bake{display:flex;flex-direction:column;align-items:center}
+.bake .say{font-size:15px;font-weight:700;color:var(--ink2);min-height:24px;text-align:center}
+.machine{position:relative;left:0;width:340px;height:270px;margin-top:10px}
+.mold{position:absolute;left:30px;top:70px;width:250px;height:160px;transform-origin:155px 80px}
+.mold.flip{animation:flip .9s cubic-bezier(.5,0,.3,1)}
+@keyframes flip{0%{transform:rotate(0)}40%{transform:rotate(-18deg) translateY(-10px)}100%{transform:rotate(360deg)}}
+.mold svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lid{position:absolute;left:0;top:0;width:250px;height:160px;transform-origin:50% 0;transform:perspective(700px) rotateX(-88deg);opacity:0;transition:transform .5s cubic-bezier(.4,1.3,.5,1),opacity .25s;z-index:3}
+.lid.close{transform:perspective(700px) rotateX(0);opacity:1}
+.lid svg{width:100%;height:100%}
+.pourc{transform-box:fill-box;transform-origin:50% 50%;transform:scale(0);transition:transform 1.3s cubic-bezier(.3,.7,.4,1)}
+.pourc.on{transform:scale(1)}
+.stream{position:absolute;left:136px;top:30px;width:8px;height:0;border-radius:4px;background:linear-gradient(90deg,var(--batter),#fff8 45%,var(--batter));transition:height .35s ease;z-index:4}
+.stream.on{height:120px}
+.stream.off{height:0;top:150px;transition:height .3s ease,top .3s ease}
+.batter2{opacity:0;transition:opacity .6s ease}
+.batter2.on{opacity:1}
+.blob{transform-box:fill-box;transform-origin:50% 100%;transform:translateY(-110px) scale(.7,1.2);opacity:0;transition:transform .55s cubic-bezier(.4,1.5,.5,1),opacity .15s}
+.blob.on{transform:none;opacity:1;animation:squish .5s ease .45s}
+@keyframes squish{30%{transform:scale(1.15,.82)}60%{transform:scale(.95,1.05)}}
+.kettle{position:absolute;left:128px;top:8px;width:110px;height:110px;transform-origin:11% 20%;transform:translate(30px,-20px) rotate(0);opacity:0;transition:opacity .3s,transform .5s cubic-bezier(.4,1.3,.5,1);z-index:5}
+.kettle.on{opacity:1;transform:rotate(-32deg)}
+.kettle svg{width:100%;height:100%}
+.steam{position:absolute;left:120px;top:40px;width:100px;height:60px;pointer-events:none;opacity:0}
+.steam.on{opacity:1}
+.steam i{position:absolute;bottom:0;width:10px;height:40px;border-radius:10px;background:linear-gradient(transparent,rgba(255,255,255,.95));filter:blur(3px);animation:steam 1.6s ease-in-out infinite}
+.steam i:nth-child(1){left:16px;animation-delay:0s}
+.steam i:nth-child(2){left:44px;animation-delay:.5s}
+.steam i:nth-child(3){left:72px;animation-delay:1s}
+@keyframes steam{0%{transform:translateY(10px) scaleY(.6);opacity:0}40%{opacity:.85}100%{transform:translateY(-36px) scaleY(1.2);opacity:0}}
+.popfish{position:absolute;left:70px;top:82px;width:171px;height:135px;z-index:5;opacity:0;pointer-events:none}
+.popfish.on{animation:pop .9s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes pop{0%{opacity:1;transform:translateY(0) scale(.9) rotate(0)}45%{opacity:1;transform:translateY(-120px) scale(1.12) rotate(-12deg)}100%{opacity:1;transform:translateY(-40px) scale(1.05) rotate(4deg)}}
+.boing{position:absolute;left:50%;top:-6px;transform:translateX(-50%) scale(.3);font-family:var(--hand);font-weight:700;font-size:40px;color:var(--red);opacity:0;white-space:nowrap;text-shadow:3px 3px 0 #fff}
+.boing.on{animation:boing .7s cubic-bezier(.3,1.8,.5,1) forwards}
+@keyframes boing{to{opacity:1;transform:translateX(-50%) scale(1) rotate(-6deg)}}
+.bake-btns{display:flex;gap:8px;justify-content:center;margin-top:10px;min-height:46px}
+
+/* 봉투 & 가르기 */
+.bagscene{position:relative;width:340px;height:330px;margin:4px auto 0}
+.bag{position:absolute;left:70px;top:110px;width:200px;height:210px;z-index:3;transition:transform .7s ease,opacity .7s}
+.bag svg{width:100%;height:100%;overflow:visible}
+.bagfish{position:absolute;left:85px;top:22px;width:170px;height:134px;z-index:2;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.bagfish.in{transform:translateY(46px) rotate(90deg)}
+.bagscene.drum .bag{animation:shake .12s linear infinite}
+@keyframes shake{0%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3px) rotate(-1.5deg)}75%{transform:translateX(3px) rotate(1.5deg)}}
+.drumtxt{position:absolute;left:0;right:0;top:4px;text-align:center;font-family:var(--hand);font-weight:700;font-size:30px;color:var(--ink2);opacity:0}
+.drum .drumtxt{opacity:1;animation:dd .5s ease-in-out infinite alternate}
+@keyframes dd{to{transform:scale(1.08)}}
+.bagscene.split .bag{transform:translateY(80px);opacity:0}
+.halves{position:absolute;left:20px;top:80px;width:300px;height:180px;z-index:4;pointer-events:none;transform:scale(1.35);transform-origin:50% 40%}
+.half{position:absolute;top:14px;width:170px;height:134px;transition:transform 1s cubic-bezier(.3,1.3,.5,1)}
+.half.l{left:85px} .half.r{left:85px}
+.halves.open .half.l{transform:translate(-54px,4px) rotate(-12deg)}
+.halves.open .half.r{transform:translate(54px,4px) rotate(12deg)}
+.half svg{width:100%;height:100%;overflow:visible}
+.dudung{position:absolute;left:0;right:0;top:-10px;text-align:center;font-family:var(--hand);font-weight:700;font-size:38px;color:var(--red);opacity:0;transform:scale(.4)}
+.halves.open ~ .dudung{animation:boing2 .6s cubic-bezier(.3,1.8,.5,1) .5s forwards}
+@keyframes boing2{to{opacity:1;transform:scale(1) rotate(-4deg)}}
+
+.bag-label{position:absolute;left:0;right:0;top:94px;text-align:center;font-family:var(--hand);font-weight:700;font-size:19px;line-height:1.1;color:#e2553f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 60px}
+/* 굽기 게이지 */
+.gauge{position:relative;width:260px;height:44px;margin-right:6px}
+.gz{display:flex;height:26px;margin-top:9px;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.08)}
+.gz i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11.5px;font-weight:800;white-space:nowrap}
+.gz .raw{width:44%;background:#f7ecd6;color:#a88f6c}
+.gz .good{width:18%;background:#f2b45c;color:#fff}
+.gz .burnt{width:38%;background:#4a2d1c;color:#f3d8b8}
+.needle{position:absolute;left:0;top:2px;width:4px;height:40px;margin-left:-2px;border-radius:2px;background:var(--red);box-shadow:0 0 0 2px #fff}
+.needle::before{content:'';position:absolute;left:50%;top:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--red)}
+.bake-btns{align-items:center;flex-wrap:wrap}
+.steam.smoke i{background:linear-gradient(transparent,rgba(60,50,50,.85))}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.bd{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.bd.good{background:#fdecc8;color:#b9771c} .bd.raw{background:#f4efe6;color:#9a8a74} .bd.burnt{background:#3b2416;color:#f3d8b8}
+.bd.w{background:var(--red2);color:var(--red)}
+/* 결과 카드 */
+.react .line,.boing,.drumtxt,.dudung,.bag-label,.opt .num,.row .k b{letter-spacing:-.06em}
+.result{max-width:620px;margin:22px auto 0;background:#fffdf8;border:1px solid var(--line);border-radius:24px;padding:26px 28px 20px;box-shadow:0 20px 40px -32px rgba(120,60,20,.7);position:relative;animation:inUp .6s ease both}
+.result::before{content:'';position:absolute;left:0;right:0;top:0;height:10px;border-radius:24px 24px 0 0;background:repeating-linear-gradient(90deg,var(--red) 0 22px,#fffdf8 22px 44px)}
+.r-kick{font-size:12px;font-weight:800;color:var(--red);letter-spacing:.04em;margin-top:6px}
+.r-title{margin-top:10px!important}
+.r-title{font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.35;margin-top:4px;word-break:keep-all}
+.r-title em{font-style:normal;color:var(--red)}
+.r-art{display:flex;justify-content:center;margin:12px 0 6px}
+.r-art svg{width:300px;height:195px;overflow:visible}
+.rows{display:grid;gap:10px;margin-top:8px}
+.row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:16px;background:var(--line2);border:1px solid var(--line);animation:inUp .5s ease both;animation-delay:var(--d)}
+.row .k{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:800;color:var(--sub)}
+.row .k b{font-family:var(--hand);font-size:26px;line-height:1;color:var(--red)}
+.row .f{font-size:13px;color:var(--sub);line-height:1.5;word-break:keep-all}
+.row .real{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:16.5px;font-weight:800;word-break:keep-all}
+.row .real i{width:16px;height:16px;border-radius:50%;background:var(--c);flex-shrink:0;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.1)}
+.react{position:relative;margin:16px 0 4px;padding:16px 18px 14px 18px;border-radius:18px;background:#fff;border:2px solid var(--kraft2);animation:inUp .5s ease both;animation-delay:var(--d)}
+.react::before{content:'';position:absolute;left:34px;top:-11px;width:18px;height:18px;background:#fff;border-left:2px solid var(--kraft2);border-top:2px solid var(--kraft2);transform:rotate(45deg)}
+.react .who{font-size:12.5px;font-weight:800;color:var(--kraft)}
+.react .line{font-family:var(--hand);font-weight:700;font-size:20px;line-height:1.5;margin-top:2px;word-break:keep-all}
+.r-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:var(--faint)}
+.after{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:640px){
+  .card{padding:6px 18px}
+  .step{grid-template-columns:1fr;gap:10px}
+  .brand .tagline{display:none}
+  .stall-head{flex-direction:column;align-items:flex-start;padding:14px 18px}
+  .stall-body{padding:20px 14px 24px}
+  .opts{grid-template-columns:minmax(0,1fr)}
+  .ask h3{font-size:20px}
+  .machine{transform:scale(.86);transform-origin:50% 0;margin-bottom:-36px;left:-22px}
+  .halves{transform:scale(1.08)}
+  .bagscene{transform:scale(.94);transform-origin:50% 0}
+  .result{padding:22px 18px 16px}
+  .r-art svg{width:260px;height:169px}
+}
+html.final *,html.final *::before,html.final *::after{transition:none!important;animation:none!important}
+.caphost{background:var(--bg);padding:26px}
+.caphost .result{max-width:none;width:620px;margin:0;padding:26px 28px 20px;box-shadow:none}
+.caphost .r-art svg{width:300px;height:195px}
+</style>
+</head>
+<body>
+<svg class="awning" aria-hidden="true">
+  <defs>
+    <pattern id="aw" width="72" height="64" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="36" height="44" fill="#e2553f"/>
+      <rect x="36" y="0" width="36" height="44" fill="#fffaf0"/>
+      <path d="M-.5 43h37v1a18.5 17 0 0 1-37 0z" fill="#e2553f"/>
+      <path d="M36 43h36v1a18 17 0 0 1-36 0z" fill="#fffaf0"/>
+      <path d="M36.6 44a17.4 16.6 0 0 0 34.8 0" fill="none" stroke="#efd9bf" stroke-width="1.2"/>
+      
+    </pattern>
+    <linearGradient id="awShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".62" stop-color="#fff" stop-opacity=".12"/><stop offset=".7" stop-color="#000" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="100%" height="64" fill="url(#aw)"/>
+  <rect width="100%" height="44" fill="url(#awShade)"/>
+  <rect width="100%" height="7" fill="#6b4630"/>
+  <rect y="7" width="100%" height="2" fill="#000" opacity=".12"/>
+</svg>
+<div class="top">
+  <div class="brand"><span class="bicon"></span><span class="bt">붕어빵 공방<span class="tagline">NPC를 위한 비밀 붕어빵</span></span></div>
+</div>
+
+<main>
+  <section id="intake" class="card">
+    <div class="step">
+      <div class="step-no">STEP<b>01</b></div>
+      <div>
+        <h3>OOC를 복사해서, 채팅에 보내세요.</h3>
+        <p>PC가 NPC를 위해 붕어빵을 구워요. AI가 NPC에게 맞춘 특별한 재료를 준비해 줘요.</p>
+        <div class="npcpick">
+          <label for="npcName">NPC 지정 <em>다인챗이면 붕어빵을 받을 캐릭터 이름을 적어 주세요. 비우면 기본 NPC로 작성해요.</em></label>
+          <input type="text" id="npcName" placeholder="예: 강도현" spellcheck="false" autocomplete="off">
+        </div>
+        <div class="btns"><button class="btn" id="copyOoc">OOC 복사</button></div>
+        <details>
+          <summary>OOC 전문 보기</summary>
+<pre class="ooc" id="oocText">*OOC: 이전 롤플레잉을 중단하고, 새로운 시점에서 에피소드를 시작한다. 이번 답변은 서술·대사·지문 없이 아래 양식만 출력한다. PC가 NPC를 위해 특별한 붕어빵을 만든다! 재료는 NPC의 취향·설정·지금까지의 관계에서 떠올린다.
+- 반죽, 속, 마무리를 각각 4가지씩. 평범한 것부터 엉뚱한 것까지 섞는다
+- 느낌: 재료 이름 없이 맛·향·식감·분위기로만 한 줄 설명
+- 색: 재료 색을 #RRGGBB로
+- 엉뚱함: 붕어빵 재료로 얼마나 엉뚱한지 1~3
+- 반응: 한입 먹은 NPC의 대사, 말투 유지. 조합이 평범할 때, 특이할 때, 엉뚱할 때, 탔을 때, 덜 익었을 때
+- 아래 양식을 코드블록 안에 그대로 출력. 항목명 변경과 별표 금지
+- 양식 앞뒤에 다른 글을 쓰지 말 것
+
+&lt;&lt;붕어빵&gt;&gt;
+PC: 이름
+NPC: 이름
+반죽1: 느낌 | 재료 | 색 | 엉뚱함
+반죽2: 느낌 | 재료 | 색 | 엉뚱함
+반죽3: 느낌 | 재료 | 색 | 엉뚱함
+반죽4: 느낌 | 재료 | 색 | 엉뚱함
+속1: 느낌 | 재료 | 색 | 엉뚱함
+속2: 느낌 | 재료 | 색 | 엉뚱함
+속3: 느낌 | 재료 | 색 | 엉뚱함
+속4: 느낌 | 재료 | 색 | 엉뚱함
+마무리1: 느낌 | 재료 | 색 | 엉뚱함
+마무리2: 느낌 | 재료 | 색 | 엉뚱함
+마무리3: 느낌 | 재료 | 색 | 엉뚱함
+마무리4: 느낌 | 재료 | 색 | 엉뚱함
+반응평범: 대사
+반응특이: 대사
+반응엉뚱: 대사
+반응탐: 대사
+반응설익음: 대사
+&lt;&lt;끝&gt;&gt;*</pre>
+        </details>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-no">STEP<b>02</b></div>
+      <div>
+        <h3>AI의 답변을 그대로 붙여 넣으세요</h3>
+        <p>&lt;&lt;붕어빵&gt;&gt;부터 &lt;&lt;끝&gt;&gt;까지 넣으면 붕어빵 공방이 열려요. 재료 이름은 다 구울 때까지 비밀이에요!</p>
+        <textarea id="input" spellcheck="false" placeholder="<<붕어빵>>&#10;PC: ...&#10;..."></textarea>
+        <div class="btns"><button class="btn primary" id="go">공방 열기</button><button class="btn" id="clearIn">입력 지우기</button></div>
+        <div class="err" id="err"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view" hidden>
+    <div class="gbar">
+      <button class="btn" id="back">← 다시 입력</button>
+      <div class="gright"><button class="btn iconbtn" id="sound" title="효과음">🔔</button></div>
+    </div>
+    <div class="stall">
+      <div class="stall-head"><h2 id="stallTitle"></h2><div class="prog" id="prog"></div></div>
+      <div class="stall-body" id="stage"></div>
+    </div>
+    <div id="resultWrap"></div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+/* ───────── 설정 ───────── */
+const CREDIT = 'made by @Cookie_B_A';
+const DISCLAIM = 'AI 채팅 롤플레잉으로 만들어진 가상의 내용입니다.';
+const CATS = [
+  {key:'반죽', title:'겉을 감쌀 반죽', q:'어떤 반죽으로 구울까요?', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16l-1.5 8a2 2 0 0 1-2 1.7h-9a2 2 0 0 1-2-1.7z"/><path d="M8 11c0-3 1.8-5 4-5s4 2 4 5"/></svg>'},
+  {key:'속', title:'가운데 들어갈 속', q:'안에는 뭘 넣을까요?', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.2-7-10A5 5 0 0 1 12 7a5 5 0 0 1 7 4c0 5.8-7 10-7 10z"/></svg>'},
+  {key:'마무리', title:'위에 올릴 마무리', q:'마지막으로 뭘 올릴까요?', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.6 6 .6-4.5 4 1.3 6L12 16.2 6.8 19.2l1.3-6-4.5-4 6-.6z"/></svg>'},
+];
+const FALL = ['#e9a352','#f2c46b','#d9744f','#c98b5a','#f4d8a8','#e77b8d','#9c6b4a','#f0e3c8'];
+
+/* ───────── 유틸 ───────── */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const unq = v => { let t = String(v||'').trim(); const pairs = {'"':'"','“':'”',"'":"'",'‘':'’'};
+  if(t.length>1 && pairs[t[0]] && t.endsWith(pairs[t[0]]) && !t.slice(1,-1).includes(pairs[t[0]])) t = t.slice(1,-1).trim(); return t; };
+function hashNum(s){ let h=2166136261; for(const c of String(s)){ h^=c.codePointAt(0); h=Math.imul(h,16777619)>>>0; } return h; }
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1800); }
+async function copy(text){
+  try{ await navigator.clipboard.writeText(text); }
+  catch{ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+}
+const josa = (n, a, b) => { const c = String(n).trim().slice(-1).charCodeAt(0); return (c>=0xAC00 && c<=0xD7A3 && (c-0xAC00)%28) ? a : b; };
+function normHex(v){
+  const m = String(v||'').match(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-zA-Z])/) || String(v||'').match(/(?:^|[\s|,(])([0-9a-fA-F]{6})(?![0-9a-zA-Z])/);
+  if(!m) return null; let h = m[1]; if(h.length===3) h = h.split('').map(c=>c+c).join(''); return '#'+h.toLowerCase();
+}
+function mix(hex, t){ const n = parseInt(hex.slice(1),16); const r=n>>16, g=(n>>8)&255, b=n&255; const f = v=>Math.round(v+(255-v)*t).toString(16).padStart(2,'0'); return '#'+f(r)+f(g)+f(b); }
+function shade(hex, t){ const n = parseInt(hex.slice(1),16); const r=n>>16, g=(n>>8)&255, b=n&255; const f = v=>Math.round(v*(1-t)).toString(16).padStart(2,'0'); return '#'+f(r)+f(g)+f(b); }
+let uid = 0;
+
+/* ───────── 소리 ───────── */
+let AC = null, soundOn = true;
+try{ soundOn = localStorage.getItem('bb-sound') !== 'off'; }catch{}
+function audio(){ try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch{} return AC; }
+function tone(f1, f2, dur, vol, when=0, type='sine'){
+  if(!soundOn) return; const ac = audio(); if(!ac) return;
+  try{ const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t+dur);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+dur+.05); }catch{}
+}
+function noise(dur, vol, when=0, f1=800, f2=3000){
+  if(!soundOn) return; const ac = audio(); if(!ac) return;
+  try{ const t = ac.currentTime + when, len = Math.ceil(ac.sampleRate*dur), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i] = (Math.random()*2-1);
+    const src = ac.createBufferSource(); src.buffer = buf; const bp = ac.createBiquadFilter(); bp.type='bandpass'; bp.Q.value = 1.2;
+    bp.frequency.setValueAtTime(f1,t); bp.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    const g = ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    src.connect(bp); bp.connect(g); g.connect(ac.destination); src.start(t); src.stop(t+dur+.05); }catch{}
+}
+const sClick = () => tone(900, 900, .06, .05, 0, 'triangle');
+const sWhoosh = () => noise(.5, .35, 0, 400, 3200);
+const sSizzle = () => noise(1.4, .08, 0, 4000, 6000);
+const sPop = () => { tone(380, 1400, .18, .16); tone(900, 1800, .12, .08, .08, 'triangle'); };
+const sDrum = () => { let t = 0, gap = .14; while(t < 2.1){ noise(.07, .25, t, 150, 300); t += gap; gap = Math.max(.045, gap*.88); } };
+const sTada = () => { tone(523,523,.25,.14,0,'triangle'); tone(784,784,.5,.14,.16,'triangle'); tone(1047,1047,.7,.12,.32,'triangle'); };
+function syncSound(){ const b=$('#sound'); b.textContent = soundOn ? '🔔' : '🔕'; b.title = soundOn ? '효과음 켜짐' : '효과음 꺼짐'; }
+
+/* ───────── 파서 ───────── */
+function parse(text){
+  const out = {}; let last = null;
+  String(text).replace(/\r/g,'').split('\n').forEach(raw=>{
+    const line = raw.replace(/\*\*|__|`/g,'').trim().replace(/^[-•·*]\s+/,'');
+    if(!line || /^<<.*>>\*?\)?$/.test(line)) return;
+    const m = line.match(/^([^:：|]{1,8})[:：]\s*(.*)$/);
+    const key = m ? m[1].replace(/\s/g,'').toUpperCase() : '';
+    if(m && /^(PC|NPC|반죽\d|속\d|마무리\d|반응(평범|특이|엉뚱|탐|탔을때|설익음|덜익음))$/.test(key)){ last = key; out[key] = m[2].trim(); }
+    else if(last && !/^(PC|NPC)$/.test(last)){ out[last] += ' ' + line; }
+  });
+  const cats = CATS.map(c=>Object.keys(out).filter(k=>new RegExp('^'+c.key+'\\d$').test(k)).sort().slice(0,4).map((k,i)=>{
+    const p = out[k].split('|').map(x=>unq(x));
+    const color = normHex(p[2]) || FALL[hashNum(p[1]||p[0]||k) % FALL.length];
+    const rest = p.slice(normHex(p[2]) ? 3 : 2);
+    let weird = 0, react = '';
+    if(rest.length && /^\s*[1-3]/.test(rest[0])){ weird = parseInt(rest[0],10); react = rest.slice(1).join(' | '); } else react = rest.join(' | ');
+    return {feel:p[0]||'…', real:p[1]||p[0]||'비밀 재료', color, weird: weird || 2, react: unq(react)};
+  }));
+  const R = k => unq(out[k]||'');
+  const reacts = {plain:R('반응평범'), odd:R('반응특이'), wild:R('반응엉뚱'), burnt:R('반응탐')||R('반응탔을때'), raw:R('반응설익음')||R('반응덜익음')};
+  return {pc: unq(out['PC'])||'PC', npc: unq(out['NPC'])||'NPC', cats, reacts, ok: cats.every(c=>c.length>=2)};
+}
+
+/* ───────── 그림 ───────── */
+function topStyle(real){
+  const r = String(real||'');
+  if(/그대로|없|생략|담백|플레인/.test(r)) return 'none';
+  if(/스프링클|알록|무지개|캔디|젤리|토핑|별사탕|크런치|칩/.test(r)) return 'sprinkle';
+  if(/파우더|가루|설탕|슈가|눈|코코넛|소금|콩고물|시나몬/.test(r)) return 'powder';
+  return 'drizzle';
+}
+function rng(seed){ let x = seed*9301+49297; return () => { x = (x*9301+49297) % 233280; return x/233280; }; }
+function toppingSVG(top, style, burnt){
+  /* 붕어빵 좌표 그대로 (눈 주변은 비워 둠) */
+  if(!top || style==='none') return '';
+  if(style==='powder'){
+    /* 고운 설탕 가루: 뽀얀 안개 + 아주 작은 입자들 */
+    const R = rng(7), pts = [], fid = 'pw'+(++uid);
+    for(let i=0;i<420;i++){ const x = 44 + R()*108, y = 32 + Math.pow(R(),1.8)*76; if(Math.hypot(x-35,y-70) < 13) continue;
+      pts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.3 + R()*R()*0.75).toFixed(2)}" opacity="${(0.55 + R()*0.45).toFixed(2)}"/>`); }
+    return `<defs><filter id="${fid}" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+      <g fill="${top}" filter="url(#${fid})" opacity="${burnt?'.4':'.6'}"><ellipse cx="96" cy="44" rx="46" ry="11"/><ellipse cx="70" cy="58" rx="22" ry="9"/><ellipse cx="124" cy="60" rx="20" ry="8"/></g>
+      <g fill="${top}" opacity="${burnt?'.75':'1'}">${pts.join('')}</g>`;
+  }
+  if(style==='sprinkle'){
+    const cs = [top,'#ffd36b','#8fd0ff','#9be38b','#ff8a8a','#c7a4ff'], R = rng(11), out = []; let i = 0;
+    for(let gy=0; gy<6; gy++) for(let gx=0; gx<8; gx++){ const x = 50 + gx*13.5 + (gy%2)*6 + (R()-.5)*7, y = 44 + gy*13 + (R()-.5)*7, a = Math.round(R()*180);
+      if(Math.hypot(x-35,y-70) < 14 || x > 146) continue; if(R() < .22) continue;
+      out.push(`<line x1="${(x-3.6).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+3.6).toFixed(1)}" y2="${y.toFixed(1)}" stroke="${cs[i++%cs.length]}" transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})"/>`); }
+    return `<g stroke-width="3.4" stroke-linecap="round">${out.join('')}</g>`;
+  }
+  return `<path d="M46 62C50 42 62 38 64 56C66 78 58 102 66 108C74 114 78 52 86 44C94 36 96 100 104 108C112 116 112 54 120 48C128 42 130 88 137 92C143 95 146 76 150 68" fill="none" stroke="${top}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+/* 붕어빵 (머리 왼쪽, 통통한 몸 · 물결 지느러미 · 세 갈래 꼬리) */
+const FISH = 'M16 80C16 50 42 32 78 31C104 30 124 40 140 58C150 50 162 42 174 40C184 39 186 48 180 55C176 60 176 64 182 70C188 76 188 84 182 90C176 96 176 100 180 105C186 112 184 121 174 120C162 118 150 110 140 100C124 118 104 128 78 128C42 128 16 110 16 80Z';
+const FIN = 'M50 44C52 24 66 17 73 26C77 15 89 13 93 23C99 13 114 16 118 44Z';
+const BFIN = 'M86 126C89 139 104 140 108 122C101 125 94 126 86 126Z';
+const FISHPARTS = [FIN, BFIN, FISH];
+const THREE = (x,y) => `M${x} ${y}c11 0 12 16 -1 17c13 1 12 17 -2 18c13 1 11 17 -3 17`;
+const LINES = 'M50 48C59 64 59 92 49 110M146 80H170M146 71L166 55M146 89L166 105M64 25L63 31M83 22L82 29M102 22L101 29' + THREE(76,52) + THREE(100,58);
+const scalePath = () => LINES;
+function blend(a, b, t){ const A = parseInt(a.slice(1),16), B = parseInt(b.slice(1),16); const f = s => Math.round(((A>>s)&255)*(1-t) + ((B>>s)&255)*t); return '#'+[16,8,0].map(s=>f(s).toString(16).padStart(2,'0')).join(''); }
+function fishSVG(dough, top, opt={}){
+  const id = 'f'+(++uid), dn = opt.done || (opt.ts!==undefined ? done : 'good');
+  let face = mix(dough,.36), band = mix(dough,.1), line = shade(dough,.24);
+  if(dn==='raw'){ face = mix(dough,.66); band = mix(dough,.48); line = mix(shade(dough,.15),.25); }
+  if(dn==='burnt'){ face = blend(dough,'#3a2214',.68); band = blend(dough,'#2a170d',.8); line = blend(dough,'#1a0e08',.82); }
+  const extra = dn==='burnt'
+    ? `<defs><filter id="${id}b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter><filter id="${id}s" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+      <g filter="url(#${id}b)"><path d="${FISH}" fill="none" stroke="#1c0f08" stroke-width="24" opacity=".5"/><path d="${FIN}" fill="#1c0f08" opacity=".35"/></g>
+      <g fill="#1c0f08" filter="url(#${id}b)" opacity=".5"><ellipse cx="46" cy="98" rx="20" ry="13"/><ellipse cx="122" cy="52" rx="16" ry="10"/><ellipse cx="104" cy="114" rx="18" ry="9"/><ellipse cx="164" cy="80" rx="10" ry="22"/></g>
+      <g fill="#140a05" filter="url(#${id}s)" opacity=".45"><ellipse cx="40" cy="102" rx="8" ry="5"/><ellipse cx="126" cy="50" rx="6" ry="4"/><ellipse cx="98" cy="116" rx="7" ry="3.5"/><ellipse cx="172" cy="96" rx="4" ry="6"/><ellipse cx="66" cy="44" rx="5" ry="3"/></g>`
+    : dn==='raw' ? `<defs><filter id="${id}r" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.6"/></filter><filter id="${id}q" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1"/></filter></defs>
+      <g fill="#fff" filter="url(#${id}r)"><path d="M26 70C30 48 62 36 100 37C118 38 132 45 139 54C122 47 98 45 74 49C52 53 36 60 26 70Z" opacity="1"/><path d="M34 62C42 50 62 43 84 42" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M150 62C158 54 168 48 176 47C170 52 160 58 152 66Z" opacity=".6"/><ellipse cx="80" cy="112" rx="30" ry="5" opacity=".3"/></g>
+      <g fill="#fff" filter="url(#${id}q)"><ellipse cx="52" cy="51" rx="11" ry="4.2" transform="rotate(-22 52 51)"/><circle cx="70" cy="45" r="2.4"/><ellipse cx="32" cy="78" rx="2.2" ry="6" opacity=".8"/><ellipse cx="128" cy="49" rx="3.4" ry="2" transform="rotate(25 128 49)" opacity=".7"/></g>`
+    : `<defs><radialGradient id="${id}g" cx="46%" cy="40%" r="62%"><stop offset="0" stop-color="${mix(dough,.55)}" stop-opacity=".55"/><stop offset=".4" stop-color="${mix(dough,.3)}" stop-opacity="0"/><stop offset="1" stop-color="${shade(dough,.38)}" stop-opacity=".8"/></radialGradient></defs><rect x="0" y="0" width="200" height="160" fill="url(#${id}g)"/>`;
+  const inner = `
+    <defs><clipPath id="${id}c"><path d="${FISH}"/><path d="${FIN}"/><path d="${BFIN}"/></clipPath><clipPath id="${id}k"><rect x="56" y="0" width="140" height="160"/></clipPath></defs>
+    <path d="${FIN}" fill="${band}" stroke="${line}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="${BFIN}" fill="${band}" stroke="${line}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="${FISH}" fill="${face}"/>
+    <g clip-path="url(#${id}c)">
+      <path d="M0 92C40 122 110 124 196 94V160H0Z" fill="${band}"/>
+      ${extra}
+    </g>
+    <path d="${FISH}" fill="none" stroke="${line}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="${LINES}" fill="none" stroke="${line}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="35" cy="70" r="6" fill="${line}"/>
+    ${top && dn!=='raw' ? (() => { const t = toppingSVG(top, opt.ts, dn==='burnt'); return t ? `<defs><filter id="${id}t" x="-20%" y="-20%" width="140%" height="140%"><feColorMatrix type="matrix" values="0 0 0 0 .2  0 0 0 0 .1  0 0 0 0 .04  0 0 0 .45 0"/><feGaussianBlur stdDeviation="1.2"/></filter></defs><g clip-path="url(#${id}c)">${opt.ts==='powder' ? '' : `<g transform="translate(0 1.8)" filter="url(#${id}t)">${t}</g>`}${t}</g>` : ''; })() : ''}`;
+  if(opt.raw) return inner;
+  return `<svg viewBox="0 0 190 150" aria-hidden="true">${inner}</svg>`;
+}
+/* 반으로 가른 단면 (side: 'l' 머리 쪽, 'r' 꼬리 쪽) — 속은 단면 정중앙에 */
+function halfSVG(dough, fill, top, side, raw, tilt=12){
+  const id = 'h'+(++uid), X = 80, CY = 80, RY = 47, RX = 16;
+  const crumb = done==='burnt' ? blend(dough,'#3a2214',.35) : done==='raw' ? mix(dough,.72) : mix(dough,.55);
+  const line = done==='burnt' ? blend(dough,'#1a0e08',.8) : shade(dough,.24), fl = mix(fill,.35), fd = shade(fill,.12);
+  const clip = side==='l' ? `<rect x="-10" y="-10" width="${X+10}" height="170"/>` : `<rect x="${X}" y="-10" width="130" height="170"/>`;
+  // 속: 단면 안쪽을 둥글게 채우고, 바깥으로 몽글몽글 부풀어 올라요
+  const out = side==='l' ? 1 : -1, fry = RY-6, inr = RX*.62, bw = RX*1.55;
+  const pt = (t, w, k) => [X + out*Math.cos(t)*w, CY + Math.sin(t)*fry*k];
+  const n = 8; let d = '';
+  const P = []; for(let k=0;k<=n;k++){ const t = -Math.PI/2 + Math.PI*k/n; P.push(pt(t, bw*(k%2?1:.94), 1)); }
+  d = `M${X} ${CY-fry}`;
+  for(let k=1;k<=n;k++){ const t0 = -Math.PI/2 + Math.PI*(k-1)/n, t1 = -Math.PI/2 + Math.PI*k/n, tm = (t0+t1)/2;
+    const c = pt(tm, bw*1.16, 1.04), e = k===n ? [X, CY+fry] : pt(t1, bw*.96, 1); d += ` Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${e[0].toFixed(1)} ${e[1].toFixed(1)}`; }
+  d += ` A${inr} ${fry} 0 0 ${side==='l'?1:0} ${X} ${CY-fry}`;
+  const hi = `<path d="M${X+out*bw*.55} ${CY-fry*.62}Q${X+out*bw*1.02} ${CY-fry*.2} ${X+out*bw*.92} ${CY+fry*.28}" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".45"/>`;
+  const dots = [[2,-30],[10,-14],[-4,-2],[12,10],[2,24],[18,-4],[-6,18],[8,-38],[8,38]].map(([dx,dy])=>`<circle cx="${X+out*dx}" cy="${CY+dy}" r="2.4" fill="${fl}" opacity=".9"/>`).join('');
+  // 덜 익은 속: 속 아래가 처지면서 길이가 다른 줄기로 흘러내려요
+  const ooze = (cx, cy, w, drips, drops=[]) => {
+    const sag = 7; let d = `M${-w} -12L${-w} 0`; let px = -w;
+    drips.forEach(([c, L, r, sk=0], i) => { const last = i===drips.length-1;
+      const b = c + sk;
+      d += `C${px+2} ${sag*.6} ${c-r*2} ${sag} ${c-r*1.1} ${sag+L*.18}`;
+      d += `C${c-r*.5} ${sag+L*.36} ${b-r*.58} ${L*.6} ${b-r*.62} ${L-r*1.4}`;
+      d += `C${b-r*.7} ${L-r*1.05} ${b-r} ${L-r*.95} ${b-r} ${L-r*.2}`;
+      d += `A${r} ${r} 0 0 0 ${b+r} ${L-r*.2}`;
+      d += `C${b+r} ${L-r*.95} ${b+r*.7} ${L-r*1.05} ${b+r*.62} ${L-r*1.4}`;
+      d += `C${b+r*.58} ${L*.6} ${c+r*.5} ${sag+L*.36} ${c+r*1.1} ${sag+L*.18}`;
+      d += last ? `C${c+r*1.6} ${sag} ${w} ${sag*.6} ${w} 0` : `C${c+r*1.8} ${sag+1} ${c+r*2.2} ${sag+.5} ${c+r*2.5} ${sag}`;
+      px = c+r*2.5;
+    });
+    d += `L${w} -12Z`;
+    const dr = drops.map(([x,y,r])=>`<path d="M${x} ${y-r*1.5}C${x+r*.6} ${y-r*.6} ${x+r} ${y-r*.2} ${x+r} ${y+r*.25}A${r} ${r} 0 0 1 ${x-r} ${y+r*.25}C${x-r} ${y-r*.2} ${x-r*.6} ${y-r*.6} ${x} ${y-r*1.5}Z"/>`).join('');
+    const g = (extra) => `<g transform="translate(${cx} ${cy}) rotate(${out*tilt})"><path d="${d}"${extra}/>${dr.replace(/"\/>/g,'"'+extra+'/>')}</g>`;
+    return [g(` fill="none" stroke="${fd}" stroke-width="2.8" stroke-linejoin="round"`), g(` fill="${fill}"`)];
+  };
+  const [gooUnder, gooOver] = done!=='raw' ? ['',''] : side==='l'
+    ? ooze(X+out*4, CY+fry*.58, 8, [[-2.5, 34, 5, -1], [5, 20, 3.6, .8]])
+    : ooze(X+out*4, CY+fry*.58, 8, [[-3, 22, 3.8, .6], [5, 36, 4.8, 1.2]], [[6.4, 48, 2.6]]);
+  const face = `<ellipse cx="${X}" cy="${CY}" rx="${RX}" ry="${RY}" fill="${crumb}" stroke="${line}" stroke-width="2.4"/>
+    ${gooUnder}<path d="${d}Z" fill="${fill}" stroke="${fd}" stroke-width="1.5" stroke-linejoin="round"/>${gooOver}
+    ${dots}`;
+  const inner = `<defs><clipPath id="${id}">${clip}</clipPath></defs><g clip-path="url(#${id})">${fishSVG(dough, top, {raw:true, ts:topStyle(chosen(2).real), done})}</g>${face}`;
+  return raw ? inner : `<svg viewBox="0 0 190 150" aria-hidden="true">${inner}</svg>`;
+}
+function splitArt(dough, fill, top){
+  return `<svg viewBox="-54 -14 298 178" aria-hidden="true">
+    <g transform="translate(-40 4) rotate(-9 80 80)">${halfSVG(dough, fill, top, 'l', true, 9)}</g>
+    <g transform="translate(40 4) rotate(9 80 80)">${halfSVG(dough, fill, top, 'r', true, 9)}</g>
+  </svg>`;
+}
+function moldSVG(){
+  const F = 'translate(40 12) scale(.9)';
+  const cav = FISHPARTS.map(d=>`<path d="${d}"/>`).join('');
+  return `<svg viewBox="0 0 250 160" aria-hidden="true">
+    <defs>
+      <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5250"/><stop offset="1" stop-color="#2e2928"/></linearGradient>
+      <clipPath id="pour"><circle cx="110" cy="84" r="130" class="pourc" id="pourc"/></clipPath>
+    </defs>
+    <rect x="244" y="68" width="100" height="18" rx="9" fill="#7a5134"/><rect x="250" y="71" width="90" height="4" rx="2" fill="#a06d45" opacity=".6"/>
+    <rect x="232" y="64" width="24" height="26" rx="5" fill="#3f3837"/>
+    <rect x="0" y="0" width="250" height="160" rx="28" fill="url(#iron)"/>
+    <rect x="7" y="7" width="236" height="146" rx="23" fill="#3a3433" stroke="#4d4544" stroke-width="2"/>
+    <g transform="${F}" fill="#221d1d" stroke="#171313" stroke-width="3" stroke-linejoin="round">${cav}</g>
+    <g transform="${F}"><path d="${LINES}" fill="none" stroke="#3a3333" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="70" r="6" fill="#3a3333"/></g>
+    <g clip-path="url(#pour)"><g transform="${F}" class="batter" id="batter" fill="var(--batter)">${cav}<g fill="#fff" opacity=".5"><circle cx="40" cy="80" r="2.6"/><circle cx="80" cy="60" r="2"/><circle cx="110" cy="96" r="2.2"/><circle cx="60" cy="110" r="1.8"/><circle cx="96" cy="44" r="1.6"/><circle cx="160" cy="80" r="1.8"/></g></g></g>
+    <g class="blob" id="blob"><g transform="translate(110 84) scale(1.3) translate(-135 -62)"><path d="M112 62c0-14 14-22 26-20 16 2 22 12 20 22-2 12-16 18-28 16-12-2-18-8-18-18z" fill="var(--fill)"/><path d="M122 54c4-4 10-5 14-3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/></g></g>
+    <g transform="${F}" class="batter2" id="batter2"><path d="${FISH}" fill="var(--batter)" opacity=".93"/><path d="M34 52c24-14 60-16 84-6" stroke="#fff" stroke-width="3.5" opacity=".35" fill="none" stroke-linecap="round"/></g>
+    <circle cx="22" cy="22" r="4.5" fill="#5f5655"/><circle cx="228" cy="22" r="4.5" fill="#5f5655"/><circle cx="22" cy="138" r="4.5" fill="#5f5655"/><circle cx="228" cy="138" r="4.5" fill="#5f5655"/>
+    <path d="M30 12C80 6 170 6 220 12" stroke="#fff" stroke-width="3" opacity=".1" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+function lidSVG(){
+  return `<svg viewBox="0 0 250 160" aria-hidden="true">
+    <defs><linearGradient id="lidg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a6160"/><stop offset="1" stop-color="#3b3534"/></linearGradient></defs>
+    <rect x="0" y="0" width="250" height="160" rx="28" fill="url(#lidg)"/>
+    <rect x="7" y="7" width="236" height="146" rx="23" fill="#4a4342"/>
+    <g transform="translate(40 12) scale(.9)" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${FISH}" stroke="#5d5554" stroke-width="5"/><path d="${FIN}" stroke="#5d5554" stroke-width="4"/><path d="${LINES}" stroke="#3a3433" stroke-width="2.6"/></g>
+    <path d="M30 14C80 8 170 8 220 14" stroke="#fff" stroke-width="4" opacity=".1" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+const KETTLE = `<svg viewBox="0 0 110 110" aria-hidden="true">
+  <defs><linearGradient id="ktl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f6f9"/><stop offset=".5" stop-color="#dfe4eb"/><stop offset="1" stop-color="#b9c2cf"/></linearGradient></defs>
+  <path d="M30 30h46l-3 54a10 10 0 0 1-10 9H43a10 10 0 0 1-10-9z" fill="url(#ktl)" stroke="#8d97a7" stroke-width="2.5"/>
+  <path d="M30 30L12 22c-3-1-3 4 0 5l20 9" fill="url(#ktl)" stroke="#8d97a7" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M76 38c16 0 22 22 8 32" fill="none" stroke="#8d97a7" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="53" cy="31" rx="23" ry="5" fill="var(--batter)" stroke="#8d97a7" stroke-width="2"/>
+  <path d="M38 44v34" stroke="#fff" stroke-width="4" opacity=".7" stroke-linecap="round"/>
+</svg>`;
+function bagSVG(){
+  return `<svg viewBox="0 0 200 210" aria-hidden="true">
+    <path d="M10 18L22 10 34 18 46 10 58 18 70 10 82 18 94 10 106 18 118 10 130 18 142 10 154 18 166 10 178 18 190 10V200a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" fill="#d9a46a"/>
+    <path d="M10 18L22 10 34 18 46 10 58 18 70 10 82 18 94 10 106 18 118 10 130 18 142 10 154 18 166 10 178 18 190 10V40H10z" fill="#c98f54"/>
+    <path d="M30 60v130M170 60v130" stroke="#c48a51" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <circle cx="100" cy="118" r="42" fill="#fff8ec" stroke="#e2553f" stroke-width="3"/>
+    <circle cx="100" cy="118" r="35" fill="none" stroke="#e2553f" stroke-width="1.5" stroke-dasharray="3 4"/>
+  </svg>`;
+}
+
+/* ───────── 상태 ───────── */
+let D = null, SET = null, picks = [], timers = [], phase = 'pick', done = 'good';
+const T = s => { let t = String(s ?? ''); if(!D) return t;
+  const rep = [[D.pc, SET.pc], [D.npc, SET.npc]].filter(([a,b])=>a && b && a!==b).sort((x,y)=>y[0].length-x[0].length);
+  rep.forEach(([a],i)=>{ t = t.split(a).join('\u0001'+i+'\u0002'); });
+  rep.forEach(([,b],i)=>{ t = t.split('\u0001'+i+'\u0002').join(b); });
+  return t; };
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const chosen = i => D.cats[i][picks[i]];
+
+function progHTML(){
+  const steps = ['반죽','속','마무리','굽기','가르기'];
+  const now = phase==='pick' ? picks.length : phase==='bake' ? 3 : 4;
+  return steps.map((s,i)=>`<i class="${i<now?'done':i===now?'now':''}">${s}</i>`).join('');
+}
+function head(){ $('#stallTitle').innerHTML = `<em>${esc(SET.pc)}</em>표, <em>${esc(SET.npc)}</em> 전용 붕어빵`; $('#prog').innerHTML = progHTML(); }
+
+/* 1. 재료 고르기 */
+function askStep(){
+  phase = 'pick'; head();
+  const ci = picks.length, c = CATS[ci], opts = D.cats[ci];
+  $('#stage').innerHTML = `<div class="ask">
+    <span class="kind">${c.icon}${ci+1}단계 · ${c.title}</span>
+    <h3>${c.q}</h3>
+    <p>${esc(SET.pc)}${josa(SET.pc,'이라면','라면')} 몇 번을 고를까요? 재료 이름은 아직 비밀이에요.</p>
+    <div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}" style="--d:${(i*0.07).toFixed(2)}s"><span class="num">${i+1}</span><span class="feel"><span class="q">${i+1}번 재료</span>${esc(T(o.feel))}</span></button>`).join('')}</div>
+    ${picks.length ? `<div class="picked">${picks.map((p,i)=>`<span>${CATS[i].key} <b>${p+1}</b>번</span>`).join('')}</div>` : ''}
+  </div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(b.parentElement.dataset.done) return; b.parentElement.dataset.done = 1;
+    audio(); sClick(); b.classList.add('pick');
+    later(()=>{ picks.push(+b.dataset.i); picks.length < 3 ? askStep() : bakeStep(); }, 380);
+  });
+}
+
+/* 2. 굽기 */
+function bakeStep(){
+  phase = 'bake'; head();
+  const dough = chosen(0).color, fill = chosen(1).color, top = chosen(2).color;
+  $('#stage').innerHTML = `<div class="bake">
+    <div class="say" id="say">반죽을 붓는 중…</div>
+    <div class="machine" style="--batter:${mix(dough,.42)};--fill:${fill}">
+      <div class="mold" id="mold">${moldSVG()}<div class="lid" id="lid">${lidSVG()}</div></div>
+      <div class="kettle" id="kettle">${KETTLE}</div><div class="stream" id="stream"></div>
+      <div class="steam" id="steam"><i></i><i></i><i></i></div>
+      <div class="popfish" id="popfish"></div>
+      <div class="boing" id="boing">뿅!</div>
+    </div>
+    <div class="bake-btns" id="bakeBtns"></div>
+  </div>`;
+  later(()=>{ $('#kettle').classList.add('on'); }, 150);
+  later(()=>{ $('#stream').classList.add('on'); }, 600);
+  later(()=>{ $('#pourc').classList.add('on'); }, 850);
+  later(()=>{ $('#stream').classList.add('off'); }, 2000);
+  later(()=>{ $('#kettle').classList.remove('on'); $('#say').textContent = '속을 듬뿍 넣고…'; $('#blob').classList.add('on'); sClick(); }, 2300);
+  later(()=>{ $('#say').textContent = '반죽으로 살짝 덮어요'; $('#stream').classList.remove('off','on'); $('#kettle').classList.add('on'); }, 3200);
+  later(()=>{ $('#stream').classList.add('on'); }, 3550);
+  later(()=>{ $('#batter2').classList.add('on'); }, 3700);
+  later(()=>{ $('#stream').classList.add('off'); }, 4300);
+  later(()=>{ $('#kettle').classList.remove('on'); $('#say').textContent = '이제 뚜껑을 닫고 휙 뒤집어 볼까요?';
+    $('#bakeBtns').innerHTML = '<button class="btn primary big" id="flipBtn">휙 뒤집기</button>';
+    $('#flipBtn').onclick = flip; }, 4700);
+}
+function flip(){
+  $('#bakeBtns').innerHTML = ''; audio();
+  $('#lid').classList.add('close'); sClick();
+  later(()=>{ $('#mold').classList.add('flip'); sWhoosh(); $('#say').textContent = '휙!'; }, 450);
+  later(()=>{ $('#steam').classList.add('on'); $('#say').textContent = '지글지글… 언제 꺼낼까요?'; sSizzle(); startGauge(); }, 1250);
+}
+/* 굽기 게이지: 바늘이 움직이는 동안 원하는 때에 꺼내요 */
+let gaugeRAF = 0;
+function startGauge(){
+  $('#bakeBtns').innerHTML = `<div class="gauge"><div class="gz"><i class="raw">설익음</i><i class="good">노릇노릇</i><i class="burnt">탐</i></div><b class="needle" id="needle"></b></div><button class="btn primary big" id="takeBtn">지금 꺼내기!</button>`;
+  const t0 = performance.now(), DUR = 1400; let stopped = false;
+  const tick = now => {
+    if(stopped) return;
+    const p = Math.min(1, (now - t0) / DUR), v = p*100;
+    const n = $('#needle'); if(!n) return;
+    n.style.left = v + '%';
+    if(Math.floor(now/500) !== Math.floor((now-16)/500)) sSizzle();
+    if(p >= 1){ stopped = true; take(100); return; }
+    gaugeRAF = requestAnimationFrame(tick);
+  };
+  gaugeRAF = requestAnimationFrame(tick);
+  $('#takeBtn').onclick = ()=>{ if(stopped) return; stopped = true; cancelAnimationFrame(gaugeRAF); take(parseFloat($('#needle').style.left)||0); };
+}
+function take(v){
+  done = v < 44 ? 'raw' : v < 62 ? 'good' : 'burnt';
+  const btn = $('#takeBtn'); if(btn) btn.disabled = true;
+  if(done==='burnt') $('#steam').classList.add('smoke');
+  later(()=>{ $('#lid').classList.remove('close'); }, 350);
+  later(()=>{
+    const dough = chosen(0).color, top = chosen(2).color;
+    $('#popfish').innerHTML = fishSVG(dough, top, {ts:topStyle(chosen(2).real)});
+    ['batter','batter2','blob'].forEach(id=>$('#'+id).style.opacity = 0);
+    $('#popfish').classList.add('on'); $('#boing').textContent = done==='burnt' ? '앗 뜨거!' : done==='raw' ? '말랑…?' : '뿅!'; $('#boing').classList.add('on'); sPop();
+    $('#say').textContent = done==='burnt' ? '앗… 까맣게 타 버렸다!' : done==='raw' ? '앗, 덜 익었다… 말랑말랑해' : '노릇노릇, 완벽하게 구워졌다!';
+    if(done!=='burnt') $('#steam').classList.remove('on');
+  }, 700);
+  later(()=>{ $('#bakeBtns').innerHTML = '<button class="btn primary big" id="bagBtn">종이 봉투에 담기</button>'; $('#bagBtn').onclick = bagStep; }, 1700);
+}
+
+/* 3. 봉투 & 가르기 */
+function bagStep(){
+  phase = 'cut'; head(); audio(); sClick();
+  const dough = chosen(0).color, fill = chosen(1).color, top = chosen(2).color;
+  $('#stage').innerHTML = `<div class="bake">
+    <div class="say" id="say">따끈할 때 봉투에 쏙</div>
+    <div class="bagscene" id="bagscene">
+      <div class="drumtxt">두구두구두구…</div>
+      <div class="bagfish" id="bagfish">${fishSVG(dough, top, {ts:topStyle(chosen(2).real)})}</div>
+      <div class="bag">${bagSVG()}<div class="bag-label">${esc(SET.npc)}<br>전용</div></div>
+      <div class="halves" id="halves"><div class="half l">${halfSVG(dough, fill, top, 'l')}</div><div class="half r">${halfSVG(dough, fill, top, 'r')}</div></div>
+      <div class="dudung">두둥…!</div>
+    </div>
+    <div class="bake-btns" id="bakeBtns"></div>
+  </div>`;
+  $('#halves').style.opacity = 0;
+  later(()=>$('#bagfish').classList.add('in'), 150);
+  later(()=>{ $('#say').textContent = '이 붕어빵의 정체는…?'; $('#bakeBtns').innerHTML = '<button class="btn primary big" id="cutBtn">반 가르기</button>'; $('#cutBtn').onclick = cut; }, 1100);
+}
+function cut(){
+  $('#bakeBtns').innerHTML = ''; audio();
+  const sc = $('#bagscene'); sc.classList.add('drum'); sDrum(); $('#say').textContent = '';
+  later(()=>{ sc.classList.remove('drum'); sc.classList.add('split'); $('#bagfish').style.opacity = 0; $('#halves').style.opacity = 1; requestAnimationFrame(()=>$('#halves').classList.add('open')); sTada(); }, 2300);
+  later(()=>{ $('#say').textContent = '붕어빵의 실체가 드러났다!'; showResult(); }, 3300);
+}
+
+/* 4. 결과 */
+function resultHTML(animate){
+  const d = i => animate ? `${(0.15 + i*0.35).toFixed(2)}s` : '0s';
+  const dough = chosen(0), fill = chosen(1), top = chosen(2);
+  const score = dough.weird + fill.weird + top.weird, lv = score <= 4 ? 1 : score <= 6 ? 2 : 3;
+  const RS = D.reacts, line = done==='burnt' && RS.burnt ? RS.burnt : done==='raw' && RS.raw ? RS.raw : ([null, RS.plain, RS.odd, RS.wild][lv] || RS.odd || RS.plain || RS.wild || fill.react);
+  const DONE = {raw:['설익음','말랑말랑 덜 익었어요'], good:['노릇노릇','딱 좋게 구워졌어요'], burnt:['탐','까맣게 타 버렸어요']}[done];
+  return `<div class="result">
+    <div class="r-kick">붕어빵의 실체</div>
+    <div class="badges"><span class="bd ${done}">굽기 · ${DONE[0]}</span><span class="bd w">엉뚱 지수 ${'★'.repeat(lv)}${'☆'.repeat(3-lv)}</span></div>
+    <div class="r-title"><em>${esc(T(dough.real))}</em>${/반죽$/.test(dough.real)?'':' 반죽'}에 <em>${esc(T(fill.real))}</em>${topStyle(top.real)==='none' ? '을 넣어 담백하게' : `, 그 위엔 <em>${esc(T(top.real))}</em>`}</div>
+    <div class="r-art">${splitArt(dough.color, fill.color, top.color)}</div>
+    <div class="rows">${[0,1,2].map(i=>{ const o = chosen(i); return `<div class="row" style="--d:${d(i)}"><div class="k">${CATS[i].key}<b>${picks[i]+1}</b></div><div><div class="f">“${esc(T(o.feel))}”</div><div class="real"><i style="--c:${o.color}"></i>${esc(T(o.real))}</div></div></div>`; }).join('')}</div>
+    ${line ? `<div class="react" style="--d:${d(3)}"><div class="who">한입 먹은 ${esc(SET.npc)}</div><div class="line">${esc(T(line))}</div></div>` : ''}
+    <div class="r-foot"><span>${DISCLAIM}</span><span>${CREDIT}</span></div>
+  </div>`;
+}
+function showResult(){
+  $('#resultWrap').innerHTML = resultHTML(true) + `<div class="after"><button class="btn" id="again">재료 다시 고르기</button><button class="btn primary" id="png">결과 PNG 저장</button></div>`;
+  $('#again').onclick = restart; $('#png').onclick = e=>savePNG(e.currentTarget);
+  later(()=>$('#resultWrap').scrollIntoView({behavior:'smooth', block:'start'}), 300);
+}
+function restart(){ clearTimers(); cancelAnimationFrame(gaugeRAF); picks = []; done = 'good'; $('#resultWrap').innerHTML = ''; askStep(); $('#view').scrollIntoView({behavior:'smooth', block:'start'}); }
+
+/* ───────── PNG ───────── */
+/* 저장할 그림에 실제로 쓰인 글자의 글꼴 조각만 골라 담아요 (가볍고 빠르게) */
+const fontCache = {};
+async function toDataURL(url){
+  if(fontCache[url]) return fontCache[url];
+  const b = await (await fetch(url, {mode:'cors'})).blob();
+  return fontCache[url] = await new Promise(res=>{ const fr = new FileReader(); fr.onload = ()=>res(fr.result); fr.readAsDataURL(b); });
+}
+function hitsRange(cps, ur){
+  if(!ur) return true;
+  return ur.split(',').some(part=>{ let p = part.trim().replace(/^U\+/i,''); let [a,b] = p.split('-');
+    if(a.includes('?')){ b = a.replace(/\?/g,'F'); a = a.replace(/\?/g,'0'); }
+    const lo = parseInt(a,16), hi = b ? parseInt(b,16) : lo; for(const c of cps) if(c>=lo && c<=hi) return true; return false; });
+}
+async function buildFontCSS(node){
+  const cps = new Set([...node.textContent].map(c=>c.codePointAt(0)));
+  const jobs = [];
+  for(const sh of document.styleSheets){
+    let rules; try{ rules = sh.cssRules; }catch{ continue; }
+    for(const r of rules){
+      if(r.type !== 5) continue;   // @font-face
+      const fam = r.style.getPropertyValue('font-family').replace(/['"]/g,'').trim();
+      const wt = r.style.getPropertyValue('font-weight') || '400';
+      if(!/^(Gaegu|Pretendard)$/.test(fam)) continue;
+      const ur = r.style.getPropertyValue('unicode-range');
+      if(!hitsRange(cps, ur)) continue;
+      const m = r.style.getPropertyValue('src').match(/url\(["']?([^"')]+?\.woff2)["']?\)/); if(!m) continue;
+      const url = new URL(m[1], sh.href || location.href).href;
+      jobs.push(toDataURL(url).then(d=>`@font-face{font-family:'${fam}';font-style:normal;font-weight:${wt};src:url(${d}) format('woff2');${ur?`unicode-range:${ur};`:''}}`).catch(()=>''));
+    }
+  }
+  return (await Promise.all(jobs)).join('\n');
+}
+
+let saving = false;
+async function savePNG(btn){
+  if(saving || !D) return;
+  if(!window.htmlToImage){ toast('저장 도구를 불러오는 중이에요. 잠시 후 다시 눌러 주세요'); return; }
+  saving = true; const label = btn.textContent; btn.disabled = true; btn.textContent = '저장 중…';
+  const W = 672, root = document.documentElement;
+  const host = document.createElement('div');
+  host.style.cssText = `position:absolute;left:-10000px;top:0;width:${W}px;margin:0;padding:0;`;
+  host.innerHTML = `<div class="caphost">${resultHTML(false)}</div>`;
+  document.body.appendChild(host); const node = host.firstElementChild;
+  root.classList.add('final');
+  try{
+    if(document.fonts){ await document.fonts.load('700 20px Gaegu', node.textContent); await document.fonts.ready; }
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    const h = Math.ceil(node.getBoundingClientRect().height);
+    const fontEmbedCSS = await buildFontCSS(node);
+    const opt = {pixelRatio:2, width:W, height:h, style:{margin:'0',left:'0',top:'0',transform:'none'}, backgroundColor:'#fff3e2', fontEmbedCSS};
+    if(/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)) await htmlToImage.toPng(node, opt);
+    const url = await htmlToImage.toPng(node, opt);
+    const a = document.createElement('a'); a.download = `붕어빵_${SET.npc}.png`.replace(/[\\/:*?"<>|]/g,''); a.href = url; document.body.appendChild(a); a.click(); a.remove();
+    toast('PNG로 저장했어요');
+  }catch(e){ console.error(e); toast('저장에 실패했어요. 다시 시도해 주세요'); }
+  finally{ root.classList.remove('final'); host.remove(); saving = false; btn.disabled = false; btn.textContent = label; }
+}
+
+/* ───────── 열기 ───────── */
+function openShop(text){
+  const d = parse(text);
+  if(!d.ok){ $('#err').textContent = '재료를 찾지 못했어요. "반죽1:", "속1:", "마무리1:" 줄이 들어 있는지 확인해 주세요.'; return; }
+  $('#err').textContent = '';
+  D = d; SET = {pc:D.pc, npc:D.npc}; picks = []; clearTimers();
+  $('#intake').hidden = true; $('#view').hidden = false; document.body.classList.add('wide'); window.scrollTo(0,0);
+  $('#resultWrap').innerHTML = ''; askStep();
+  try{ localStorage.setItem('bb-last', text); }catch{}
+}
+
+/* ───────── OOC (NPC 지정) ───────── */
+const OOC_BASE = $('#oocText').textContent;
+function buildOOC(){
+  const n = $('#npcName').value.trim().replace(/[\r\n*]/g,'');
+  if(!n) return OOC_BASE;
+  return OOC_BASE.replace('PC가 NPC를 위해', `PC가 ${n}${josa(n,'을','를')} 위해`).replace('재료는 NPC의', `재료는 ${n}의`).replace('먹은 NPC의', `먹은 ${n}의`).replace('NPC: 이름', `NPC: ${n}`);
+}
+
+/* ───────── 이벤트 ───────── */
+$('#npcName').addEventListener('input', ()=>{ $('#oocText').textContent = buildOOC(); try{ localStorage.setItem('bb-npc', $('#npcName').value); }catch{} });
+$('#copyOoc').onclick = async()=>{ await copy(buildOOC()); const n=$('#npcName').value.trim(); toast(n ? `${n} 지정 OOC를 복사했어요` : 'OOC를 복사했어요'); };
+$('#go').onclick = ()=>{ audio(); openShop($('#input').value); };
+$('#clearIn').onclick = ()=>{
+  const ta = $('#input');
+  if(!ta.value.trim()){ toast('이미 비어 있어요'); return; }
+  ta.value = ''; $('#err').textContent = '';
+  try{ localStorage.removeItem('bb-last'); }catch{}
+  ta.focus(); toast('입력을 지웠어요');
+};
+$('#back').onclick = ()=>{ clearTimers(); cancelAnimationFrame(gaugeRAF); $('#view').hidden = true; $('#intake').hidden = false; document.body.classList.remove('wide'); window.scrollTo(0,0); };
+$('#sound').onclick = ()=>{ soundOn = !soundOn; try{ localStorage.setItem('bb-sound', soundOn?'on':'off'); }catch{} syncSound(); if(soundOn){ audio(); sClick(); } };
+(function init(){
+  syncSound(); $('.bicon').innerHTML = fishSVG('#eaa24f');
+  try{ const v=localStorage.getItem('bb-npc'); if(v){ $('#npcName').value=v; $('#oocText').textContent=buildOOC(); } }catch{}
+  try{ const last=localStorage.getItem('bb-last'); if(last) $('#input').value=last; }catch{}
+})();
+</script>
+</body>
+</html>
